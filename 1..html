@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tatabányai Liftreklám — Fizikai reklámfelület társasházakban</title>
+<meta name="description" content="Fizikai B1-es (700×1000 mm) plakátreklám tatabányai panelházak és társasházak liftelőtereiben. Helyi vállalkozásoknak szóló hirdetési lehetőség — kérj személyre szabott ajánlatot.">
+<meta property="og:title" content="Tatabányai Liftreklám — A reklámod ott van, ahol az emberek élnek">
+<meta property="og:description" content="Helyi hirdetési lehetőség Tatabánya társasházaiban: fizikai B1-es plakátreklám a liftelőterekben.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0B0B0D; --white:#FFFFFF; --yellow:#FFD400; --graphite:#202124; --gray:#9EA0A6;
+  --maxw:1180px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0; background:var(--black); color:var(--white); font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; line-height:1.55;}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,11,13,.96);}
+h1,h2,h3,.disp{font-family:"Space Grotesk",ui-sans-serif,sans-serif;}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem); font-weight:700; letter-spacing:-.01em; margin:0 0 .5rem;}
+p{color:var(--gray); max-width:62ch;}
+a{color:inherit}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 1.5rem;}
+section{padding:5.5rem 0;}
+@media (max-width:640px){section{padding:3.2rem 0;}}
+.eyebrow{color:var(--yellow); font-weight:600; font-size:.95rem; margin-bottom:.35rem;}
+
+/* header */
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:40; background:rgba(11,11,13,.9); backdrop-filter:blur(6px); border-bottom:1px solid rgba(255,255,255,.08);}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem; max-width:var(--maxw); margin:0 auto;}
+.logo{font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:1.05rem;}
+.logo span{color:var(--yellow)}
+.navlinks{display:flex; gap:1.6rem; list-style:none; margin:0; padding:0;}
+.navlinks a{text-decoration:none; color:var(--gray); font-size:.95rem;}
+.navlinks a:hover{color:var(--white)}
+.navcta{background:var(--yellow); color:var(--black); padding:.55rem 1.1rem; font-weight:600; text-decoration:none; font-size:.9rem;}
+.burger{display:none; background:none; border:1px solid rgba(255,255,255,.3); color:var(--white); width:40px; height:40px; font-size:1.1rem;}
+@media (max-width:860px){.navlinks{display:none}.navcta{display:none}.burger{display:block}}
+#mobileMenu{display:none; flex-direction:column; gap:.2rem; padding:0 1.5rem 1.2rem;}
+#mobileMenu.open{display:flex}
+#mobileMenu a{color:var(--white); text-decoration:none; padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,.07)}
+
+/* hero */
+.hero{padding-top:3.5rem;}
+.hero .wrap{display:grid; grid-template-columns:1.1fr 1fr; gap:2.5rem; align-items:center;}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.6rem); line-height:1.08; letter-spacing:-.015em; margin:0 0 1.1rem;}
+.hero p.lead{font-size:1.08rem; color:#C9CACF; max-width:46ch;}
+.cta-row{display:flex; gap:.9rem; flex-wrap:wrap; margin-top:1.6rem;}
+.btn{display:inline-block; padding:.9rem 1.5rem; font-weight:600; text-decoration:none; font-size:.98rem; border:1px solid transparent; cursor:pointer;}
+.btn-primary{background:var(--yellow); color:var(--black);}
+.btn-ghost{border-color:rgba(255,255,255,.35); color:var(--white); background:transparent;}
+#hero3d{position:relative; width:100%; aspect-ratio:3/4; max-width:420px; margin:0 auto; touch-action:none;}
+#hero3d canvas{position:relative; z-index:2;}
+.fallback3d{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:radial-gradient(circle at 50% 35%,#2b2c30,var(--black)); border:1px solid rgba(255,255,255,.08);}
+.dragHint{text-align:center; color:var(--gray); font-size:.85rem; margin-top:.6rem;}
+
+/* frame-corner card motif */
+.card{position:relative; background:var(--graphite); padding:1.6rem 1.5rem; border-top:3px solid var(--yellow);}
+.card::after{content:"";position:absolute; right:10px; bottom:10px; width:14px; height:14px; border-right:2px solid var(--yellow); border-bottom:2px solid var(--yellow);}
+.card h3{margin:0 0 .4rem; font-size:1.05rem;}
+.card p{margin:0; font-size:.93rem;}
+
+/* felulet / size */
+.felulet-grid{display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center; margin-top:2rem;}
+@media (max-width:800px){.felulet-grid{grid-template-columns:1fr}}
+.specs{list-style:none; margin:0; padding:0; display:grid; gap:.8rem;}
+.specs li{border-left:2px solid var(--yellow); padding-left:.9rem; font-size:.95rem; color:#D8D9DC;}
+.specs b{color:var(--white)}
+.sizebox{display:flex; align-items:flex-end; gap:2.2rem; background:var(--graphite); padding:2rem 1.5rem 1.2rem; min-height:260px;}
+.bar{background:linear-gradient(180deg,var(--yellow),#e6c200); position:relative; width:70px;}
+.bar.door{background:#3a3b40; width:54px;}
+.bar span{position:absolute; top:-1.6rem; left:50%; transform:translateX(-50%); font-size:.78rem; color:var(--gray); white-space:nowrap;}
+
+/* grids */
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; margin-top:2rem;}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid4{grid-template-columns:1fr}}
+.catgrid{display:grid; grid-template-columns:repeat(5,1fr); gap:.8rem; margin-top:2rem;}
+@media (max-width:860px){.catgrid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.catgrid{grid-template-columns:repeat(2,1fr)}}
+.cat{background:var(--graphite); padding:1rem .8rem; text-align:center; font-size:.85rem; border-top:3px solid transparent; transition:border-color .15s;}
+.cat:hover{border-top-color:var(--yellow)}
+.cat .ic{font-size:1.5rem; display:block; margin-bottom:.4rem;}
+
+/* poster gallery */
+.gal{display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; margin-top:2rem;}
+@media (max-width:800px){.gal{grid-template-columns:1fr}}
+.poster{aspect-ratio:7/10; position:relative; padding:.6rem; background:#2a2b2f;}
+.poster .inner{height:100%; display:flex; flex-direction:column; justify-content:flex-end; padding:1rem; position:relative;}
+.poster .tag{position:absolute; top:.6rem; right:.6rem; background:var(--black); color:var(--yellow); font-size:.68rem; padding:.2rem .5rem; letter-spacing:.03em;}
+.poster h4{margin:0 0 .2rem; font-family:"Space Grotesk",sans-serif; font-size:1.2rem;}
+.poster p{margin:0; font-size:.78rem; color:var(--black); opacity:.85; max-width:none;}
+.p1 .inner{background:linear-gradient(160deg,#fff,#e9e9e9); color:var(--black);}
+.p2 .inner{background:linear-gradient(160deg,var(--yellow),#ffb800); color:var(--black);}
+.p3 .inner{background:linear-gradient(160deg,var(--black),#2c2d31); color:var(--white);}
+.p3 h4{color:var(--white)} .p3 p{color:#cfcfd2; opacity:1}
+
+/* packages */
+.pkg{display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; margin-top:2rem;}
+@media (max-width:860px){.pkg{grid-template-columns:1fr}}
+.pkg .card{display:flex; flex-direction:column; gap:.9rem;}
+.pkg .btn{align-self:flex-start; margin-top:auto;}
+
+/* form */
+.formgrid{display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1.8rem;}
+@media (max-width:700px){.formgrid{grid-template-columns:1fr}}
+.field{display:flex; flex-direction:column; gap:.35rem;}
+.field.full{grid-column:1/-1;}
+label{font-size:.85rem; color:#C9CACF;}
+input,select,textarea{background:var(--graphite); border:1px solid rgba(255,255,255,.12); color:var(--white); padding:.8rem .9rem; font:inherit;}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yellow); outline-offset:1px;}
+textarea{resize:vertical; min-height:110px;}
+.form-status{margin-top:1rem; font-size:.92rem;}
+.form-status.success{color:var(--yellow)}
+.form-status.error{color:#ff7a7a}
+
+/* contact */
+.contactbox{background:var(--graphite); padding:2.2rem; display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; justify-content:space-between; margin-top:1.5rem;}
+
+/* faq */
+.faq-item{border-bottom:1px solid rgba(255,255,255,.1);}
+.faq-q{width:100%; text-align:left; background:none; border:none; color:var(--white); font-size:1rem; font-weight:600; padding:1.1rem 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:inherit;}
+.faq-q .plus{color:var(--yellow); font-size:1.3rem;}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+.faq-a p{padding:0 0 1.1rem; margin:0; font-size:.93rem;}
+.faq-item.open .faq-a{max-height:220px;}
+.faq-item.open .plus{transform:rotate(45deg); display:inline-block;}
+
+footer{border-top:1px solid rgba(255,255,255,.08); padding:2.2rem 0; text-align:center; color:var(--gray); font-size:.85rem;}
+footer a{color:var(--yellow); text-decoration:none;}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">Tatabányai <span>Liftreklám</span></div>
+    <ul class="navlinks">
+      <li><a href="#felulet">Felület</a></li>
+      <li><a href="#elonyok">Előnyök</a></li>
+      <li><a href="#galeria">Galéria</a></li>
+      <li><a href="#gyik">GYIK</a></li>
+    </ul>
+    <a class="navcta" href="#ajanlat">Ajánlatot kérek</a>
+    <button class="burger" id="burgerBtn" aria-label="Menü" aria-expanded="false">☰</button>
+  </nav>
+  <div id="mobileMenu">
+    <a href="#felulet">Felület</a>
+    <a href="#elonyok">Előnyök</a>
+    <a href="#kiknek">Kinek ajánljuk</a>
+    <a href="#galeria">Galéria</a>
+    <a href="#ajanlat">Ajánlatot kérek</a>
+    <a href="#gyik">GYIK</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>A reklámod ott van, ahol az emberek élnek.</h1>
+      <p class="lead">Helyi hirdetési lehetőség Tatabánya társasházaiban és panelházaiban. Juttasd el vállalkozásod üzenetét közvetlenül a lakók mindennapi környezetébe.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#ajanlat">Hirdetési lehetőséget kérek</a>
+        <a class="btn btn-ghost" href="#felulet">Megnézem a reklámfelületet</a>
+      </div>
+    </div>
+    <div>
+      <div id="hero3d" role="img" aria-label="Körbeforgatható 3D modell egy B1-es alumínium plakátkeretről">
+        <div class="fallback3d">🛗</div>
+      </div>
+      <p class="dragHint">Húzd el az egered vagy az ujjad a keret körbeforgatásához</p>
+    </div>
+  </div>
+</section>
+
+<section id="felulet">
+  <div class="wrap">
+    <div class="eyebrow">A hirdetési felület</div>
+    <h2>Fizikai reklámfelület. Valódi helyi jelenlét.</h2>
+    <div class="felulet-grid">
+      <ul class="specs">
+        <li><b>Hirdetési forma:</b> fizikai, pattintós plakátkeret</li>
+        <li><b>Plakátméret:</b> B1-es, 700 × 1000 mm</li>
+        <li><b>Elhelyezés:</b> panelházak és társasházak közös területei, az adott helyszín adottságaitól és engedélyeitől függően</li>
+        <li><b>Célközönség:</b> helyi lakosok és a társasházak látogatói</li>
+        <li><b>Cél:</b> helyi ismertség növelése, szolgáltatások bemutatása, érdeklődők szerzése</li>
+      </ul>
+      <div class="sizebox" aria-hidden="true">
+        <div class="bar" style="height:200px"><span>B1 plakát · 700×1000 mm</span></div>
+        <div class="bar door" style="height:230px"><span>Ajtó · referencia</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="elonyok">
+  <div class="wrap">
+    <h2>Miért éri meg itt hirdetni?</h2>
+    <div class="grid4">
+      <div class="card"><h3>Helyi célközönség</h3><p>Tatabányán működő vállalkozásoknak, amelyek a környék lakóit szeretnék megszólítani.</p></div>
+      <div class="card"><h3>Mindennapi láthatóság</h3><p>A lifthez vagy közös közlekedőkhöz kapcsolódó reklámfelület a lakók szokásos útvonalán jelenhet meg.</p></div>
+      <div class="card"><h3>Nagy, B1-es plakátméret</h3><p>700 × 1000 mm-es felület, amelyen a hirdetés üzenete jól érvényesülhet.</p></div>
+      <div class="card"><h3>Professzionális megjelenés</h3><p>Igényes, rendezett, fizikai reklámfelület, amelyen vállalkozásod arculata jelenik meg.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="kiknek">
+  <div class="wrap">
+    <h2>Kinek ajánljuk?</h2>
+    <div class="catgrid">
+      <div class="cat"><span class="ic">💇</span>Fodrászatok, szépségszalonok</div>
+      <div class="cat"><span class="ic">🦷</span>Fogászatok, egészségügyi szolgáltatók</div>
+      <div class="cat"><span class="ic">🍕</span>Éttermek, pizzériák, kiszállítók</div>
+      <div class="cat"><span class="ic">🏠</span>Ingatlanközvetítők</div>
+      <div class="cat"><span class="ic">🚗</span>Autószervizek, autókereskedések</div>
+      <div class="cat"><span class="ic">💪</span>Edzőtermek, személyi edzők</div>
+      <div class="cat"><span class="ic">🧹</span>Takarítócégek, otthoni szolgáltatók</div>
+      <div class="cat"><span class="ic">📚</span>Nyelviskolák, oktatási szolgáltatók</div>
+      <div class="cat"><span class="ic">🛍️</span>Helyi üzletek, szakemberek</div>
+      <div class="cat"><span class="ic">💰</span>Biztosítási, pénzügyi szolgáltatók</div>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <h2>Így jelenhet meg a reklámod</h2>
+    <p>Minták demonstrációs célból, kitalált vállalkozásokkal.</p>
+    <div class="gal">
+      <div class="poster p1"><div class="inner"><span class="tag">DEMO</span><h4>Él Szépségszalon</h4><p>Időpontfoglalás egyszerűen</p></div></div>
+      <div class="poster p2"><div class="inner"><span class="tag">DEMO</span><h4>Mama Pizzéria</h4><p>Házhozszállítás 30 percen belül</p></div></div>
+      <div class="poster p3"><div class="inner"><span class="tag">DEMO</span><h4>Otthon Ingatlan</h4><p>Megtaláljuk álmaid otthonát</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="csomagok">
+  <div class="wrap">
+    <h2>Találjuk meg a vállalkozásodnak megfelelő hirdetési megoldást!</h2>
+    <div class="pkg">
+      <div class="card"><h3>Egyedi hirdetési ajánlat</h3><p>Egy helyszínre, pontosan a te vállalkozásodhoz szabva.</p><a class="btn btn-primary" href="#ajanlat">Ajánlatot kérek</a></div>
+      <div class="card"><h3>Több helyszínes megjelenés</h3><p>Érdeklődj több tatabányai társasházban történő egyidejű megjelenésről.</p><a class="btn btn-primary" href="#ajanlat">Ajánlatot kérek</a></div>
+      <div class="card"><h3>Hosszabb távú együttműködés</h3><p>Folyamatos jelenlét, tartós helyi ismertség kiépítéséhez.</p><a class="btn btn-primary" href="#ajanlat">Ajánlatot kérek</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="ajanlat">
+  <div class="wrap">
+    <h2>Kérem a személyre szabott ajánlatot</h2>
+    <p>Töltsd ki az alábbi űrlapot, és felvesszük veled a kapcsolatot.</p>
+    <form id="ajanlatForm" class="formgrid" novalidate>
+      <div class="field"><label for="nev">Név</label><input id="nev" name="nev" required></div>
+      <div class="field"><label for="ceg">Cégnév</label><input id="ceg" name="ceg" required></div>
+      <div class="field"><label for="email">E-mail cím</label><input id="email" name="email" type="email" required></div>
+      <div class="field"><label for="telefon">Telefonszám (opcionális)</label><input id="telefon" name="telefon" type="tel"></div>
+      <div class="field full"><label for="szolg">Milyen szolgáltatást vagy terméket hirdetne?</label><input id="szolg" name="szolgaltatas" required></div>
+      <div class="field full"><label for="ido">Milyen időtartamban gondolkodik?</label>
+        <select id="ido" name="idotartam" required>
+          <option value="">Válassz…</option>
+          <option>Rövid táv (kb. 1 hónap)</option>
+          <option>Közepes táv (kb. 3 hónap)</option>
+          <option>Hosszabb táv (6+ hónap)</option>
+          <option>Még nem tudom, egyeztetnék</option>
+        </select>
+      </div>
+      <div class="field full"><label for="uzenet">Üzenet</label><textarea id="uzenet" name="uzenet" required></textarea></div>
+      <div class="field full">
+        <button class="btn btn-primary" type="submit">Kérem a személyre szabott ajánlatot</button>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="kapcsolat">
+  <div class="wrap">
+    <h2>Kapcsolat</h2>
+    <div class="contactbox">
+      <div><strong>Tatabányai Liftreklám</strong><br><a href="mailto:csetetamas22@gmail.com">csetetamas22@gmail.com</a></div>
+      <a class="btn btn-primary" href="mailto:csetetamas22@gmail.com?subject=Ajánlatkérés">Írj nekünk ajánlatért!</a>
+    </div>
+  </div>
+</section>
+
+<section id="gyik">
+  <div class="wrap">
+    <h2>Gyakori kérdések</h2>
+    <div id="faqList">
+      <div class="faq-item"><button class="faq-q">Mekkora a reklámfelület?<span class="plus">+</span></button><div class="faq-a"><p>B1-es méretű, azaz 700 × 1000 mm-es, pattintós alumínium keretben elhelyezett plakát.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Hol helyezkednek el a plakátkeretek?<span class="plus">+</span></button><div class="faq-a"><p>Tatabányai panelházak és társasházak közös területein, az adott épület adottságaitól és engedélyeitől függően.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Milyen vállalkozások hirdethetnek?<span class="plus">+</span></button><div class="faq-a"><p>Elsősorban helyi szolgáltatók és üzletek, de gyakorlatilag bármilyen helyi vállalkozás számára nyitott a lehetőség.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Mennyi ideig maradhat kint a reklám?<span class="plus">+</span></button><div class="faq-a"><p>A kihelyezés időtartama rugalmasan, az igényekhez igazítva alakítható ki — ezt az ajánlatkérés során egyeztetjük.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Mennyibe kerül a hirdetés?<span class="plus">+</span></button><div class="faq-a"><p>Az ár a helyszíntől, az időtartamtól és a megjelenések számától függ — kérj személyre szabott ajánlatot.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Ki biztosítja a plakátot?<span class="plus">+</span></button><div class="faq-a"><p>A Tatabányai Liftreklám igény szerint segít a plakát elkészítésében és kihelyezésében is.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Hogyan kérhetek személyre szabott ajánlatot?<span class="plus">+</span></button><div class="faq-a"><p>Töltsd ki az ajánlatkérő űrlapot, vagy írj közvetlenül a csetetamas22@gmail.com címre.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Tatabányai Liftreklám · <a href="mailto:csetetamas22@gmail.com">csetetamas22@gmail.com</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+// mobile nav
+const burger=document.getElementById('burgerBtn'), menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{const open=menu.classList.toggle('open'); burger.setAttribute('aria-expanded',open);});
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open'); burger.setAttribute('aria-expanded','false');}));
+
+// faq accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>o.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  });
+});
+
+// form -> mailto handoff
+const form=document.getElementById('ajanlatForm'), statusEl=document.getElementById('formStatus');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const d=new FormData(form);
+  const nev=(d.get('nev')||'').trim(), ceg=(d.get('ceg')||'').trim(), email=(d.get('email')||'').trim();
+  const tel=(d.get('telefon')||'').trim(), szolg=(d.get('szolgaltatas')||'').trim();
+  const ido=(d.get('idotartam')||'').trim(), uzenet=(d.get('uzenet')||'').trim();
+  if(!nev||!ceg||!email||!szolg||!ido||!uzenet){
+    statusEl.textContent='Kérjük, töltsd ki a kötelező mezőket.';
+    statusEl.className='form-status error';
+    return;
+  }
+  const subject=encodeURIComponent('Ajánlatkérés – '+ceg);
+  const body=encodeURIComponent('Név: '+nev+'\nCégnév: '+ceg+'\nEmail: '+email+'\nTelefon: '+(tel||'-')+'\nSzolgáltatás/termék: '+szolg+'\nIdőtartam: '+ido+'\nÜzenet:\n'+uzenet);
+  window.location.href='mailto:csetetamas22@gmail.com?subject='+subject+'&body='+body;
+  statusEl.textContent='Köszönjük! Megnyitottuk az e-mail kliensedet az üzenet elküldéséhez.';
+  statusEl.className='form-status success';
+  form.reset();
+});
+
+// 3D hero
+(function(){
+  try{
+    const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mount=document.getElementById('hero3d');
+    if(!mount||!window.THREE) return;
+    const fb=mount.querySelector('.fallback3d');
+    const w=mount.clientWidth, h=mount.clientHeight;
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(32, w/h, 0.1, 100);
+    camera.position.set(0,0,6);
+    const renderer=new THREE.WebGLRenderer({antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(w,h);
+    mount.appendChild(renderer.domElement);
+    if(fb) fb.style.display='none';
+
+    scene.add(new THREE.AmbientLight(0xffffff,0.6));
+    const key=new THREE.DirectionalLight(0xffffff,1.1); key.position.set(3,4,5); scene.add(key);
+    const rim=new THREE.DirectionalLight(0xffd400,0.5); rim.position.set(-4,-2,2); scene.add(rim);
+
+    const group=new THREE.Group(); scene.add(group);
+    const frame=new THREE.Mesh(new THREE.BoxGeometry(2.9,3.9,0.12), new THREE.MeshStandardMaterial({color:0xBFC2C7, metalness:0.85, roughness:0.28}));
+    group.add(frame);
+    const matMesh=new THREE.Mesh(new THREE.BoxGeometry(2.7,3.72,0.08), new THREE.MeshStandardMaterial({color:0x0B0B0D, roughness:0.9}));
+    matMesh.position.z=0.03; group.add(matMesh);
+
+    const c=document.createElement('canvas'); c.width=560; c.height=800;
+    const ctx=c.getContext('2d');
+    const g=ctx.createLinearGradient(0,0,0,800); g.addColorStop(0,'#FFD400'); g.addColorStop(1,'#ffe566');
+    ctx.fillStyle=g; ctx.fillRect(0,0,560,800);
+    ctx.fillStyle='#0B0B0D';
+    ctx.font='700 58px "Space Grotesk", sans-serif';
+    ctx.fillText('MINTA',40,160); ctx.fillText('FODRÁSZAT',40,225);
+    ctx.font='500 26px "Space Grotesk", sans-serif'; ctx.fillText('Bemutató reklám · demo',40,290);
+    ctx.fillRect(40,420,480,4);
+    ctx.font='600 30px "Space Grotesk", sans-serif';
+    ctx.fillText('Foglalj időpontot',40,480); ctx.fillText('még ma',40,520);
+    const tex=new THREE.CanvasTexture(c);
+    const poster=new THREE.Mesh(new THREE.PlaneGeometry(2.5,3.5), new THREE.MeshBasicMaterial({map:tex}));
+    poster.position.z=0.08; group.add(poster);
+
+    let targetY=0.35, currentY=0.35, dragging=false, lastX=0;
+    function render(){ group.rotation.y=currentY; renderer.render(scene,camera); }
+    function settle(){
+      currentY+= (targetY-currentY)*0.12; render();
+      if(Math.abs(targetY-currentY)>0.001 && !reduceMotion) requestAnimationFrame(settle);
+      else { currentY=targetY; render(); }
+    }
+    settle();
+    mount.addEventListener('pointerdown', e=>{dragging=true; lastX=e.clientX;});
+    window.addEventListener('pointermove', e=>{ if(!dragging) return; const dx=e.clientX-lastX; lastX=e.clientX; targetY+=dx*0.008; settle(); });
+    window.addEventListener('pointerup', ()=>{dragging=false; settle();});
+    window.addEventListener('resize', ()=>{
+      const w2=mount.clientWidth, h2=mount.clientHeight;
+      camera.aspect=w2/h2; camera.updateProjectionMatrix();
+      renderer.setSize(w2,h2); render();
+    });
+  }catch(err){ console.error(err); }
+})();
+</script>
+</body>
+</html>
